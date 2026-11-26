@@ -18,6 +18,8 @@ TEXT = (
 
 
 def main() -> None:
+    if not 1 <= len(TEXT) <= 1000:
+        raise SystemExit(f"entry text must be 1-1000 code points, got {len(TEXT)}")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
